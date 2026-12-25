@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit NSS Hours</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit NSS Hours</h2>
+
+    <form method="POST">
+
+        <label>Volunteer</label>
+
+        <select name="volunteer_id" required>
+
+            {% for volunteer in volunteers %}
+
+                <option value="{{ volunteer[0] }}"
+                    {% if volunteer[0] == record[1] %}
+                        selected
+                    {% endif %}>
+                    {{ volunteer[1] }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <label>Activity</label>
+
+        <select name="activity_id" required>
+
+            {% for activity in activities %}
+
+                <option value="{{ activity[0] }}"
+                    {% if activity[0] == record[2] %}
+                        selected
+                    {% endif %}>
+                    {{ activity[1] }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <label>NSS Hours</label>
+
+        <input
+            type="number"
+            name="hours"
+            step="0.5"
+            min="0"
+            value="{{ record[3] }}"
+            required
+        >
+
+
+        <button type="submit">
+            Update NSS Hours
+        </button>
+
+    </form>
+
+    <a href="/nss_hours" class="back">
+        ← Back to NSS Hours
+    </a>
+
+</div>
+
+</body>
+</html>
